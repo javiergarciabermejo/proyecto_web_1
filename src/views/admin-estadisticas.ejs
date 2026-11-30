@@ -1,0 +1,17 @@
+<%- include('partials/head') %>
+<main id="main">
+<div class="page-title"><h1>Estadísticas de uso</h1>
+  <div class="toolbar" style="margin:0"><label class="small muted" for="dFrom">Desde</label><input type="date" id="dFrom"><label class="small muted" for="dTo">Hasta</label><input type="date" id="dTo"></div>
+</div>
+<div class="kpis" id="kpis"></div>
+<div class="charts">
+  <div class="card chart"><h3>Ocupación por hora del día</h3><div id="barChart"></div></div>
+  <div class="card chart"><h3>Reservas por semana</h3><div id="lineChart"></div></div>
+</div>
+<h2>Salas más reservadas</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>#</th><th>Sala</th><th>Reservas</th><th>Ocupación</th></tr></thead>
+  <tbody id="topRows"></tbody>
+</table></div>
+</main>
+<%- include('partials/foot', { script: 'admin-estadisticas' }) %>

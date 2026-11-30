@@ -1,0 +1,53 @@
+<%
+  var user = locals.user || null, page = locals.page || "", title = locals.title || "StudyRoom", description = locals.description || "";
+  /* Cabecera común: <head>, logo, menú según el rol (user viene de res.locals) */
+  var NAV = {
+    guest: [["/", "Inicio"], ["/salas", "Salas"], ["/acerca-de", "Acerca de"], ["/contacto", "Contacto"]],
+    estudiante: [["/", "Inicio"], ["/salas", "Salas"], ["/mis-reservas", "Mis reservas"], ["/incidencia", "Reportar incidencia"]],
+    gestor: [["/gestor-salas", "Gestión de salas"], ["/gestor-reservas-especiales", "Reservas especiales"], ["/gestor-incidencias", "Incidencias"]],
+    admin: [["/admin-usuarios", "Usuarios"], ["/admin-horarios", "Horarios"], ["/admin-estadisticas", "Estadísticas"]]
+  };
+  var ROLE = { estudiante: "Estudiante", gestor: "Gestor", admin: "Admin" };
+  var links = NAV[user ? user.role : "guest"];
+  // la página de detalle y la de nueva reserva marcan "Salas" en el menú
+  var current = (page === "/sala" || page === "/reserva") ? "/salas" : page;
+  var homeHref = user ? HOME[user.role] : "/";
+  var initials = user ? user.name.split(/\s+/).slice(0, 2).map(function (w) { return w[0]; }).join("").toUpperCase() : "";
+%><!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> · StudyRoom</title>
+  <meta name="description" content="<%= description %>">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='9' fill='%23003da5'/%3E%3Ccircle cx='17' cy='16' r='4' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="<%= page %>">
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="<%= homeHref %>"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#003da5"/><path d="M8 24V11a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v13" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M6 24h22" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="17" cy="16" r="3" fill="#fff"/></svg>StudyRoom</a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <% links.forEach(function (l) { %><a href="<%= l[0] %>"<% if (l[0] === current) { %> aria-current="page"<% } %>><%= l[1] %></a><% }) %>
+      <div class="nav-extra">
+        <% if (user) { %>
+          <span class="small muted" style="align-self:center"><%= user.name %></span><button type="button" class="btn btn-sm" data-logout>Salir</button>
+        <% } else { %>
+          <a class="btn btn-sm" href="/login">Iniciar sesión</a><a class="btn btn-sm btn-primary" href="/registro">Registrarse</a>
+        <% } %>
+      </div>
+    </nav>
+    <div class="header-actions">
+      <span class="live-pill" id="livePill" title="Conexión en tiempo real"><span class="dot"></span><span id="onlineCount">–</span> conectados</span>
+      <% if (user) { %>
+        <div class="user-chip"><span class="avatar"><%= initials %></span><span><%= user.name.split(" ")[0] %> <span class="muted">(<%= ROLE[user.role] %>)</span></span></div>
+        <button type="button" class="btn btn-sm" data-logout>Salir</button>
+      <% } else { %>
+        <a class="btn btn-sm" href="/login">Iniciar sesión</a><a class="btn btn-sm btn-primary" href="/registro">Registrarse</a>
+      <% } %>
+    </div>
+    <button type="button" class="btn btn-sm menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">☰</button>
+  </div>
+</header>
+<div class="conn-banner hidden" id="connBanner" role="status">Se ha perdido la conexión con el servidor. Reintentando…</div>

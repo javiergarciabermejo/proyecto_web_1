@@ -1,0 +1,38 @@
+#!/usr/bin/env node
+"use strict";
+/* Punto de entrada: crea el servidor HTTP, conecta Socket.IO y sincroniza la BD.
+   Si la base de datos está vacía (primer arranque) carga los datos de ejemplo. */
+const http = require("http");
+const app = require("../app");
+const { sequelize, User } = require("../models");
+const realtime = require("../lib/realtime");
+const logger = require("../lib/logger");
+const { seed } = require("../seeders/seed");
+
+const port = parseInt(process.env.PORT, 10) || 3000;
+
+async function start() {
+  await sequelize.sync();                 // crea las tablas que no existan
+  await app.locals.sessionStore.sync();   // tabla de sesiones
+  if ((await User.count()) === 0) {
+    const n = await seed();
+    await app.locals.sessionStore.sync();
+    logger.info(`BD vacía: cargados los datos de ejemplo (${n} reservas)`);
+  }
+
+  const server = http.createServer(app);
+  realtime.attach(server, app.locals.sessionMiddleware);
+  server.on("error", (err) => {
+    if (err.code === "EADDRINUSE") logger.error(`El puerto ${port} ya está en uso`);
+    else logger.error(err.stack || err);
+    process.exit(1);
+  });
+  server.listen(port, () => logger.info(`StudyRoom escuchando en http://localhost:${port}`));
+}
+
+process.on("unhandledRejection", (err) => logger.error(`Promesa rechazada sin capturar: ${err && err.stack ? err.stack : err}`));
+
+start().catch((err) => {
+  logger.error(`No se pudo arrancar el servidor: ${err.stack || err}`);
+  process.exit(1);
+});

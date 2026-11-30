@@ -1,0 +1,15 @@
+<%- include('partials/head') %>
+<main id="main">
+<div class="page-title"><h1>Reservas especiales pendientes de aprobación</h1></div>
+<div class="kpis" id="kpis"></div>
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" data-t="pendiente" aria-selected="true">Pendientes</button>
+  <button class="tab" role="tab" data-t="confirmada" aria-selected="false">Aprobadas</button>
+  <button class="tab" role="tab" data-t="rechazada" aria-selected="false">Rechazadas</button>
+</div>
+<div class="table-wrap"><table>
+  <thead><tr><th>Solicitante</th><th>Sala</th><th>Fecha</th><th>Franja</th><th>Motivo</th><th>Acciones</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table></div>
+</main>
+<%- include('partials/foot', { script: 'gestor-especiales' }) %>

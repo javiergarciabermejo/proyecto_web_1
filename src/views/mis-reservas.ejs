@@ -1,0 +1,26 @@
+<%- include('partials/head') %>
+<main id="main">
+<div class="page-title"><h1>Mis reservas</h1><a class="btn btn-primary" href="/salas">+ Nueva reserva</a></div>
+<div class="toolbar">
+  <div class="tabs" style="margin:0" role="tablist">
+    <button class="tab" role="tab" id="tNext" aria-selected="true">Próximas</button>
+    <button class="tab" role="tab" id="tHist" aria-selected="false">Historial</button>
+  </div>
+  <span class="grow"></span>
+  <input type="date" id="fDate" aria-label="Filtrar por fecha">
+  <select id="fState" aria-label="Estado">
+    <option value="">Estado: todos</option>
+    <option value="confirmada">Confirmada</option>
+    <option value="pendiente">Pendiente</option>
+    <option value="cancelada">Cancelada</option>
+    <option value="finalizada">Finalizada</option>
+  </select>
+  <button class="btn btn-sm" type="button" id="fClear">Limpiar</button>
+</div>
+<div class="table-wrap"><table>
+  <thead><tr><th>Sala</th><th>Fecha</th><th>Franja</th><th>Estado</th><th>Acciones</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table></div>
+<div class="pager" id="pager"></div>
+</main>
+<%- include('partials/foot', { script: 'mis-reservas' }) %>

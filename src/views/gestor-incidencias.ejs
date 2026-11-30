@@ -1,0 +1,20 @@
+<%- include('partials/head') %>
+<main id="main">
+<div class="page-title"><h1>Gestión de incidencias</h1></div>
+<div class="layout-side">
+  <section>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-t="abierta" aria-selected="true">Abiertas</button>
+      <button class="tab" role="tab" data-t="en curso" aria-selected="false">En curso</button>
+      <button class="tab" role="tab" data-t="resuelta" aria-selected="false">Resueltas</button>
+      <button class="tab" role="tab" data-t="" aria-selected="false">Todas</button>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Nº</th><th>Sala</th><th>Tipo</th><th>Fecha</th><th>Estado</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </section>
+  <aside class="panel-soft" id="detail"></aside>
+</div>
+</main>
+<%- include('partials/foot', { script: 'gestor-incidencias' }) %>

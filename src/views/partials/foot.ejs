@@ -1,0 +1,19 @@
+<% var user = locals.user || null, page = locals.page || ""; %>
+<% var cur = (page === "/sala" || page === "/reserva") ? "/salas" : page; %>
+<% if (!user || user.role === "estudiante") { %>
+<nav class="bottom-nav" aria-label="Navegación móvil">
+  <a href="/"<% if (cur === "/") { %> aria-current="page"<% } %>><i></i>Inicio</a>
+  <a href="/salas"<% if (cur === "/salas") { %> aria-current="page"<% } %>><i></i>Salas</a>
+  <a href="<%= user ? '/mis-reservas' : '/login' %>"<% if (cur === "/mis-reservas") { %> aria-current="page"<% } %>><i></i>Reservas</a>
+  <button type="button" data-profile><i></i>Perfil</button>
+</nav>
+<% } %>
+<footer class="site-footer">
+  <a href="/acerca-de">Acerca de</a>|<a href="/contacto">Contacto</a>|<a href="#" data-privacy>Privacidad</a> © 2026 StudyRoom
+</footer>
+<script src="/socket.io/socket.io.js"></script>
+<script>window.SR_USER = <%- JSON.stringify(user || null).replace(/</g, "\\u003c") %>;</script>
+<script src="/js/app.js"></script>
+<script src="/js/pages/<%= script %>.js"></script>
+</body>
+</html>

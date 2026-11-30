@@ -1,0 +1,10 @@
+<%- include('partials/head', { description: "Error", page: "" }) %>
+<main id="main">
+  <div class="card panel" style="max-width:560px;margin:40px auto;text-align:center">
+    <div style="font-size:2.6rem;font-weight:700;color:var(--blue)"><%= status %></div>
+    <h1><%= title %></h1>
+    <p class="muted"><%= message %></p>
+    <a class="btn btn-primary" href="<%= user ? HOME[user.role] : '/' %>">Volver a mi página principal</a>
+  </div>
+</main>
+<%- include('partials/foot', { script: 'none' }) %>

@@ -1,0 +1,22 @@
+<%- include('partials/head') %>
+<main id="main">
+<div class="room-img banner" id="bannerImg"></div>
+<div class="about">
+  <div>
+    <h1>Acerca de StudyRoom</h1>
+    <p>StudyRoom es un sistema web para reservar las salas de estudio de la biblioteca del campus. Nace para acabar con las colas y los malentendidos: cualquier estudiante puede ver qué sala está libre, reservarla en unos clics y gestionar sus reservas desde cualquier dispositivo.</p>
+    <p>Para la biblioteca, StudyRoom centraliza la gestión de salas, las reservas especiales, las incidencias y las estadísticas de uso.</p>
+  </div>
+  <div>
+    <h2>Nuestra misión</h2>
+    <p>Facilitar que el espacio de estudio se aproveche mejor, de forma justa y transparente para toda la comunidad universitaria.</p>
+  </div>
+</div>
+<h2>El equipo</h2>
+<div class="team" id="team">
+<% ["Aitor Alava", "Pedro Jalvo", "Manuel Tabasco", "Javier Fernández del Vallado", "Javier García-Bermejo"].forEach(function (n) { %>
+  <div class="card member"><div class="avatar"><%= n.split(" ").slice(0, 2).map(function (w) { return w[0]; }).join("") %></div><b><%= n %></b><div class="muted small">Equipo de desarrollo</div></div>
+<% }); %>
+</div>
+</main>
+<%- include('partials/foot', { script: 'acerca' }) %>

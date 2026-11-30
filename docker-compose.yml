@@ -1,0 +1,18 @@
+# Arranque con Docker:  docker compose up --build   ->  http://localhost:3000
+services:
+  studyroom:
+    build: ./src
+    ports:
+      - "3000:3000"
+    environment:
+      SESSION_SECRET: ${SESSION_SECRET:-cambia-esto-por-una-cadena-larga}
+      # en local se sirve por HTTP, así que la cookie no puede ser "secure"
+      COOKIE_SECURE: "false"
+    volumes:
+      - studyroom-data:/app/data
+      - studyroom-logs:/app/logs
+    restart: unless-stopped
+
+volumes:
+  studyroom-data:
+  studyroom-logs:

@@ -1,0 +1,30 @@
+<%- include('partials/head') %>
+<main id="main">
+<div class="page-title"><h1>Reportar incidencia</h1></div>
+<div class="layout-side">
+  <form class="card panel" id="incForm" novalidate>
+    <div class="field"><label for="room">Sala</label><select id="room" name="room"></select></div>
+    <div class="field"><label for="type">Tipo de incidencia</label>
+      <select id="type" name="type">
+        <option value="">Selecciona el tipo</option>
+        <option>Mobiliario</option><option>Limpieza</option><option>Equipamiento</option><option>Ruido</option><option>Otro</option>
+      </select>
+    </div>
+    <div class="field"><label for="desc">Descripción</label><textarea id="desc" name="desc" placeholder="Describe qué ha ocurrido..." maxlength="500"></textarea></div>
+    <div class="field"><span class="label">Adjuntar foto <span class="hint">(opcional)</span></span>
+      <div class="dropzone" id="drop" tabindex="0" role="button" aria-label="Subir imagen"><span id="dropText">Arrastra una imagen aquí o haz clic para subirla</span></div>
+      <input type="file" id="file" accept="image/*" class="hidden">
+      <div class="field-error" id="fileError"></div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-primary btn-lg" type="submit">Enviar incidencia</button>
+      <button class="btn btn-lg" type="reset" id="cancel">Cancelar</button>
+    </div>
+  </form>
+  <aside>
+    <h2>Mis incidencias recientes</h2>
+    <div id="mine"></div>
+  </aside>
+</div>
+</main>
+<%- include('partials/foot', { script: 'incidencia' }) %>

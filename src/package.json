@@ -1,0 +1,49 @@
+{
+  "name": "studyroom",
+  "version": "1.0.0",
+  "description": "StudyRoom: reserva de salas de estudio de la biblioteca (proyecto final de Sistemas Web I, CEU)",
+  "main": "app.js",
+  "scripts": {
+    "start": "node ./bin/www",
+    "dev": "node --watch ./bin/www",
+    "seed": "node seeders/seed.js",
+    "test": "mocha --exit"
+  },
+  "author": "Grupo StudyRoom",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "connect-session-sequelize": "^8.0.6",
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "morgan": "^1.12.1",
+    "sequelize": "^6.37.8",
+    "socket.io": "^4.8.4",
+    "sqlite3": "^6.0.1",
+    "winston": "^3.19.0"
+  },
+  "devDependencies": {
+    "chai": "^4.5.0",
+    "mocha": "^12.0.3",
+    "supertest": "^7.3.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "contributors": [
+    "Aitor Alava",
+    "Pedro Jalvo",
+    "Manuel Tabasco",
+    "Javier Fernández del Vallado",
+    "Javier García-Bermejo"
+  ],
+  "keywords": [
+    "express",
+    "socket.io",
+    "sequelize",
+    "sqlite"
+  ]
+}

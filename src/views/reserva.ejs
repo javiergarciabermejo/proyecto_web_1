@@ -1,0 +1,28 @@
+<%- include('partials/head') %>
+<main id="main">
+<div class="page-title"><h1>Nueva reserva</h1></div>
+<div class="steps" id="steps">
+  <div class="step done" data-s="1"><b>1</b><span>Sala</span></div>
+  <div class="step on" data-s="2"><b>2</b><span>Fecha y hora</span></div>
+  <div class="step" data-s="3"><b>3</b><span>Confirmación</span></div>
+</div>
+<div class="layout-2" id="reserveLayout">
+  <form class="card panel" id="resForm" novalidate>
+    <div class="field"><label for="room">Sala</label><select id="room" name="room"></select></div>
+    <div class="row">
+      <div class="field"><label for="date">Fecha</label><input type="date" id="date" name="date"></div>
+      <div class="field"><label for="people">Nº de personas</label><select id="people" name="people"></select></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="from">Hora de inicio</label><select id="from" name="from"></select></div>
+      <div class="field"><label for="to">Hora de fin</label><select id="to" name="to"></select></div>
+    </div>
+    <div class="field"><label for="reason">Motivo <span class="hint">(opcional)</span></label><textarea id="reason" name="reason" placeholder="Motivo / observaciones"></textarea></div>
+    <div class="field"><label class="check"><input type="checkbox" id="special" name="special"> Solicitar como reserva especial (requiere aprobación del bibliotecario)</label></div>
+    <div class="alert alert-bad hidden" id="conflict" role="alert"></div>
+  </form>
+  <aside class="panel-soft summary" id="summary" aria-live="polite"></aside>
+</div>
+<div id="doneBox" class="hidden"></div>
+</main>
+<%- include('partials/foot', { script: 'reserva' }) %>

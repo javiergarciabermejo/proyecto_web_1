@@ -1,0 +1,43 @@
+<%- include('partials/head') %>
+<main id="main">
+<div class="page-title"><h1>Gestión de salas</h1></div>
+<div class="layout-side" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+  <section>
+    <div class="toolbar">
+      <div class="grow"><input type="search" id="q" placeholder="Buscar sala..." aria-label="Buscar sala"></div>
+      <select id="fFloor" aria-label="Planta"><option value="">Planta: todas</option><option value="0">Planta 0</option><option value="1">Planta 1</option><option value="2">Planta 2</option></select>
+      <button class="btn btn-primary" id="newRoom" type="button">+ Nueva sala</button>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Nombre</th><th>Planta</th><th>Aforo</th><th>Estado</th><th>Acciones</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </section>
+  <form class="panel-soft" id="roomForm" novalidate>
+    <h2 id="formTitle">Alta de sala</h2>
+    <input type="hidden" name="id">
+    <div class="field"><label for="name">Nombre</label><input type="text" id="name" name="name" placeholder="Sala 1.04"></div>
+    <div class="row">
+      <div class="field"><label for="floor">Planta</label><select id="floor" name="floor"><option value="">Planta</option><option value="0">0</option><option value="1">1</option><option value="2">2</option></select></div>
+      <div class="field"><label for="capacity">Aforo</label><input type="number" id="capacity" name="capacity" min="1" max="30" placeholder="6"></div>
+    </div>
+    <div class="field"><span class="label">Equipamiento</span>
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <label class="check"><input type="checkbox" name="eq" value="Pizarra"> Pizarra</label>
+        <label class="check"><input type="checkbox" name="eq" value="Pantalla"> Pantalla</label>
+        <label class="check"><input type="checkbox" name="eq" value="Enchufes"> Enchufes</label>
+        <label class="check"><input type="checkbox" name="eq" value="Wi-Fi"> Wi-Fi</label>
+      </div>
+    </div>
+    <div class="field"><label for="desc">Descripción</label><textarea id="desc" name="desc" style="min-height:70px"></textarea></div>
+    <div class="field"><span class="label">Imagen de la sala</span>
+      <div class="dropzone" id="drop" tabindex="0" role="button"><span id="dropText">Subir imagen</span></div>
+      <input type="file" id="file" accept="image/*" class="hidden">
+    </div>
+    <div class="field"><label class="check"><input type="checkbox" name="active" checked> Sala activa (reservable)</label></div>
+    <div class="field"><label class="check"><input type="checkbox" name="special"> Requiere aprobación (reserva especial)</label></div>
+    <div style="display:flex;gap:10px"><button class="btn btn-primary" type="submit" style="flex:1">Guardar</button><button class="btn" type="button" id="cancelEdit" style="flex:1">Cancelar</button></div>
+  </form>
+</div>
+</main>
+<%- include('partials/foot', { script: 'gestor-salas' }) %>

@@ -1,0 +1,23 @@
+<%- include('partials/head') %>
+<main id="main">
+<div class="page-title"><h1>Horarios del edificio</h1></div>
+<div class="layout-side" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+  <section>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Día</th><th>Abierto</th><th>Apertura</th><th>Cierre</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p style="margin-top:18px"><button class="btn btn-primary btn-lg" id="saveHours" type="button">Guardar horarios</button> <span class="muted small" style="margin-left:10px">Define las franjas que se ofrecen al reservar.</span></p>
+  </section>
+  <aside class="panel-soft">
+    <h2>Cierres excepcionales</h2>
+    <div id="closures"></div>
+    <form id="closureForm" novalidate style="margin-top:18px">
+      <div class="field"><label for="cdate">Añadir fecha</label><input type="date" id="cdate" name="cdate"></div>
+      <div class="field"><label for="creason">Motivo</label><input type="text" id="creason" name="creason" placeholder="Motivo"></div>
+      <button class="btn" type="submit">+ Añadir cierre</button>
+    </form>
+  </aside>
+</div>
+</main>
+<%- include('partials/foot', { script: 'admin-horarios' }) %>

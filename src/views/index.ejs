@@ -1,0 +1,27 @@
+<%- include('partials/head') %>
+<main id="main">
+<section class="hero">
+  <div>
+    <h1>Reserva tu sala de estudio en segundos</h1>
+    <p class="muted">Consulta qué salas están libres ahora, elige tu franja y confirma la reserva. Sin colas ni llamadas a la biblioteca.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary btn-lg" href="/salas">Ver salas disponibles</a>
+      <a class="btn btn-lg" href="/registro" id="cta2">Crear cuenta</a>
+    </div>
+    <div class="hero-stats">
+      <span><span class="dot"></span> Salas libres ahora: <b id="freeCount">–</b></span>
+      <span>Reservas hoy: <b id="todayCount">–</b></span>
+    </div>
+  </div>
+  <div id="heroImg"></div>
+</section>
+<div class="section-head"><h2>Disponibilidad ahora</h2><a href="/salas">Ver todas las salas →</a></div>
+<div class="room-grid" id="nowGrid"></div>
+<div class="section-head"><h2>Cómo funciona</h2></div>
+<div class="how">
+  <div class="item"><span class="num">1</span><div><h3>Elige una sala</h3><p class="muted">Filtra por planta, capacidad o equipamiento y mira la disponibilidad en tiempo real.</p></div></div>
+  <div class="item"><span class="num">2</span><div><h3>Selecciona la franja</h3><p class="muted">Escoge día y hora en el calendario de la sala. Máximo 2 horas por reserva.</p></div></div>
+  <div class="item"><span class="num">3</span><div><h3>Confirma tu reserva</h3><p class="muted">Recibe la confirmación al instante y gestiona tus reservas desde tu cuenta.</p></div></div>
+</div>
+</main>
+<%- include('partials/foot', { script: 'index' }) %>

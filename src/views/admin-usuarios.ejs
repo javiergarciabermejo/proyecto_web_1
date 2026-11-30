@@ -1,0 +1,16 @@
+<%- include('partials/head') %>
+<main id="main">
+<div class="page-title"><h1>Gestión de usuarios</h1></div>
+<div class="toolbar">
+  <div class="grow"><input type="search" id="q" placeholder="Buscar por nombre o correo..." aria-label="Buscar"></div>
+  <select id="fRole" aria-label="Rol"><option value="">Rol: todos</option><option value="estudiante">Estudiante</option><option value="gestor">Gestor</option><option value="admin">Admin</option></select>
+  <select id="fState" aria-label="Estado"><option value="">Estado: todos</option><option value="activo">Activo</option><option value="bloqueado">Bloqueado</option></select>
+  <button class="btn btn-primary" id="newUser" type="button">+ Nuevo usuario</button>
+</div>
+<div class="table-wrap"><table>
+  <thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table></div>
+<div class="pager" id="pager"></div>
+</main>
+<%- include('partials/foot', { script: 'admin-usuarios' }) %>
